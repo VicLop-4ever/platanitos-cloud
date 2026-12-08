@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: platanitos-ingress
+  namespace: platanitos-prod
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    # Si usas dominio + ManagedCertificate, descomenta la línea siguiente y quita el bloque tls:
+    # networking.gke.io/managed-certificates: "platanitos-cert"
+spec:
+  tls:
+    - secretName: platanitos-tls      # secret autofirmado creado en 05-deploy.sh
+  rules:
+    - http:
+        paths:
+          - path: /catalogo
+            pathType: Prefix
+            backend: { service: { name: api-catalogo, port: { number: 8080 } } }
+          - path: /carrito
+            pathType: Prefix
+            backend: { service: { name: api-carrito, port: { number: 8080 } } }
+          - path: /pagos
+            pathType: Prefix
+            backend: { service: { name: api-pagos, port: { number: 8080 } } }
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: frontend, port: { number: 80 } } }

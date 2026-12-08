@@ -1,0 +1,2 @@
+{ "name": "api-carrito", "version": "2.0.0", "main": "server.js",
+  "dependencies": { "redis": "^4.6.13" } }

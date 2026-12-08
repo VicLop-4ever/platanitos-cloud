@@ -1,0 +1,2 @@
+{ "name": "api-pagos", "version": "2.0.0", "main": "server.js",
+  "dependencies": { "@google-cloud/pubsub": "^4.5.0" } }

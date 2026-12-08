@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platanitos.com — Microservicios</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;background:#1F374D;color:#fff;margin:0;padding:40px;text-align:center}
+ h1{margin-bottom:4px} p.sub{color:#9fb3c8;margin-top:0}
+ .card{background:#2E4A63;border-radius:10px;padding:18px;margin:14px auto;max-width:560px}
+ button{background:#C0392B;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:14px;cursor:pointer}
+ pre{background:#11202e;border-radius:6px;padding:12px;text-align:left;overflow:auto;color:#cde}
+</style></head><body>
+<h1>🛒 Platanitos.com</h1>
+<p class="sub">Arquitectura de microservicios en Kubernetes (GKE)</p>
+<div class="card"><b>Catálogo</b> (PostgreSQL) ·
+  <button onclick="llamar('/catalogo','rc')">Ver productos</button><pre id="rc">—</pre></div>
+<div class="card"><b>Carrito</b> (Redis) ·
+  <button onclick="llamar('/carrito','rk')">Agregar al carrito</button><pre id="rk">—</pre></div>
+<div class="card"><b>Pagos</b> (valida catálogo + publica en Pub/Sub) ·
+  <button onclick="llamar('/pagos','rp')">Pagar</button><pre id="rp">—</pre></div>
+<script>
+async function llamar(ruta, id){
+  const el=document.getElementById(id); el.textContent='...';
+  try{ const r=await fetch(ruta); el.textContent=await r.text(); }
+  catch(e){ el.textContent='Error: '+e.message; }
+}
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+# Úsalo solo si tienes un dominio apuntando a la IP del Ingress.
+# Si no tienes dominio, usa el Secret TLS autofirmado que crea 05-deploy.sh.
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: platanitos-cert
+  namespace: platanitos-prod
+spec:
+  domains:
+    - TU_DOMINIO.example.com

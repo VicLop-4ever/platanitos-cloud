@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notificaciones
+  namespace: platanitos-prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: notificaciones }
+  template:
+    metadata:
+      labels: { app: notificaciones }
+    spec:
+      serviceAccountName: platanitos-sa
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app: notificaciones }
+      containers:
+        - name: notificaciones
+          image: REGION-docker.pkg.dev/PROJECT_ID/platanitos/notificaciones:2.0
+          ports: [{ containerPort: 8080 }]
+          envFrom:
+            - configMapRef: { name: app-config }
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "256Mi" }
+          readinessProbe:
+            httpGet: { path: /ready, port: 8080 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notificaciones
+  namespace: platanitos-prod
+spec:
+  selector: { app: notificaciones }
+  ports: [{ port: 8080, targetPort: 8080 }]
+  type: ClusterIP

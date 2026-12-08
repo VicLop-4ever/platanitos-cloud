@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: platanitos-prod
+data:
+  DB_USER: "postgres"
+  DB_NAME: "platanitos"
+  CATALOGO_HOST: "api-catalogo"
+  PUBSUB_TOPIC: "ordenes"
+  PUBSUB_SUBSCRIPTION: "ordenes-sub"
+  # DB_HOST, REDIS_HOST y PROJECT_ID los agrega el script de despliegue (IPs reales)
